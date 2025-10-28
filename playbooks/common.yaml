@@ -1,0 +1,12 @@
+- hosts: all
+  tasks:
+    - name: Update system packages
+      ansible.builtin.apt:
+        name: "*"
+        state: latest
+    
+    - name: Install a list of packages
+      ansible.builtin.apt:
+        pkg:
+        - git
+        - python3.13-venv
